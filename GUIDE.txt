@@ -1,0 +1,43 @@
+PAKPULSE - STEP BY STEP (ek step mukammal karein, phir agla)
+
+STEP 1: DATABASE
+1. https://supabase.com/dashboard kholein aur apna project kholein.
+2. Left side: SQL Editor > New query.
+3. database.sql file Notepad mein kholein, sab copy (Ctrl+A, Ctrl+C), wahan paste, Run.
+   "Success" likha aana chahiye.
+
+STEP 2: ADMIN ACCOUNT
+1. Authentication > Users > Add user > Create new user. Apna email aur mazboot password likhein.
+   "Auto Confirm User" tick karein. (Pehle bana hua hai to naya na banayein.)
+2. SQL Editor > New query. Neeche wali line paste karein, apna email likhein, Run:
+
+   insert into public.admins (user_id) select id from auth.users where email = 'APNA@EMAIL.COM' on conflict do nothing;
+
+   Neeche "1 row" aana chahiye. 0 aaye to email ghalat hai (ya pehle se admin hai).
+3. Authentication > Sign In / Providers mein "Allow new users to sign up" band kar dein.
+
+STEP 3: KEYS
+1. Project Settings > Data API se Project URL copy karein. Ye aisa hota hai: https://abcd1234.supabase.co
+   (dashboard wala link NAHI, aur aakhir mein /rest/v1 nahi)
+2. Project Settings > API Keys se "anon public" ya "publishable" key copy karein. SECRET key NAHI.
+3. config.js Notepad mein kholein, dono values quotes ke andar paste karein, Save.
+
+STEP 4: GITHUB
+1. https://github.com/new par repository banayein, naam: pakpulse. Create repository.
+2. "uploading an existing file" par click karein.
+3. PakPulse folder ke ANDAR ki sab cheezein (api folder samait) drag karein. ZIP upload na karein.
+4. Commit changes. Check karein ke list mein api/story.js aur vercel.json nazar aa rahe hain.
+
+STEP 5: VERCEL
+1. https://vercel.com/new kholein, GitHub se login karein.
+2. pakpulse repository ke saath Import.
+3. Framework Preset: Other. Kuch aur na badlein. Deploy.
+4. Jo link mile (kuch-naam.vercel.app) wo aap ki website hai.
+
+STEP 6: KHABAR PUBLISH KARNA
+1. https://AAP-KA-LINK/admin.html kholein aur login karein.
+2. Headline, category, summary, article, JPG/PNG image, Publish.
+3. "Copy link" dabayein aur Facebook post mein paste karein.
+   Log click karenge to poori khabar khulegi.
+
+Sirf apni likhi hui, tasdeeq shuda khabar aur apni ya ijazat wali tasveer lagayein.
